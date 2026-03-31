@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Resumo Pós-Aula — Gu — CZK English</title>
+
+  <style>
+    :root{
+      --page-bg: #f4f7fa;
+      --card-bg: #fff;
+      --accent: #2f86e6;
+      --accent-dark: #1f6fd1;
+      --green: #36b37e;
+      --muted: #6b7280;
+      --border: #e6eef8;
+      --box-radius: 12px;
+      --card-width: 720px;
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      padding:0;
+      background:var(--page-bg);
+      font-family:Inter, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    .wrap{
+      min-height:100%;
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+      padding:48px 20px;
+    }
+
+    .card{
+      width:100%;
+      max-width:var(--card-width);
+      background:var(--card-bg);
+      border-radius:18px;
+      padding:28px;
+      box-shadow:0 6px 22px rgba(33,47,60,0.06);
+      border:1px solid rgba(15,33,64,0.03);
+    }
+
+    header{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:12px;
+      margin-bottom:8px;
+    }
+
+    .badge{
+      background:linear-gradient(180deg,#fff,#f2fbff);
+      border:1px solid var(--border);
+      padding:8px 12px;
+      border-radius:999px;
+      color:var(--accent);
+      font-weight:700;
+      font-size:0.85rem;
+    }
+
+    h1{
+      margin:0;
+      font-size:1.3rem;
+      color:#0f1724;
+    }
+
+    .meta{
+      color:var(--muted);
+      font-size:0.92rem;
+      margin-top:6px;
+    }
+
+    .actions{
+      display:flex;
+      gap:10px;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 14px;
+      border-radius:10px;
+      border:none;
+      background:var(--accent);
+      color:#fff;
+      text-decoration:none;
+      font-weight:600;
+      cursor:pointer;
+      box-shadow:0 6px 14px rgba(47,134,230,0.12);
+    }
+
+    .btn.secondary{
+      background:#fff;
+      color:var(--accent);
+      border:1px solid var(--border);
+      box-shadow:none;
+    }
+
+    main{margin-top:18px;}
+    section{margin-top:18px;}
+
+    .panel{
+      background:#fbfdff;
+      border-radius:12px;
+      padding:16px;
+      border:1px solid var(--border);
+    }
+
+    .outline-card{
+      border-radius:10px;
+      border:1px solid var(--border);
+      padding:16px;
+      background:#fff;
+    }
+
+    .vocab-grid{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      margin-top:10px;
+    }
+
+    .vocab{
+      flex:1;
+      min-width:220px;
+      border-radius:10px;
+      padding:14px;
+      border:2px solid #dfeefe;
+      background:#fff;
+    }
+
+    .vocab.green{
+      border-color:#c9f3dc;
+      background:#f5fff6;
+    }
+
+    .vocab h3{
+      margin:0;
+      font-size:1rem;
+      color:#154360;
+    }
+
+    .vocab p{
+      margin:8px 0 0 0;
+      color:var(--muted);
+      font-size:0.95rem;
+    }
+
+    .media-row{
+      display:flex;
+      gap:14px;
+      margin-top:12px;
+      flex-wrap:wrap;
+    }
+
+    .media-btn{
+      background:#fff;
+      border:1px solid var(--border);
+      padding:12px 16px;
+      border-radius:10px;
+      font-weight:700;
+      color:var(--accent);
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      min-width:200px;
+      justify-content:center;
+    }
+
+    .homework{
+      background:#f3fff6;
+      border:1px solid #d7f5df;
+      border-radius:10px;
+      padding:14px;
+      margin-top:10px;
+    }
+
+    .speaking{
+      margin-top:18px;
+      padding:16px;
+      border-radius:12px;
+      background:linear-gradient(180deg,#ffffff,#fbfdff);
+      border:1px solid var(--border);
+      max-width:640px;
+    }
+
+    .speaking h2{
+      margin:0 0 10px 0;
+      font-size:1.05rem;
+      color:#0f1724;
+    }
+
+    .talk-table{
+      width:100%;
+      border-collapse:collapse;
+      border-radius:10px;
+      overflow:hidden;
+      background:#fff;
+      border:1px solid #e1e9f5;
+      font-size:0.9rem;
+    }
+
+    .talk-table th,
+    .talk-table td{
+      padding:8px 10px;
+      text-align:left;
+    }
+
+    .talk-table th{
+      background:#eef4ff;
+      color:#1b3556;
+      font-weight:700;
+      border-bottom:1px solid #dde6fa;
+    }
+
+    .row-teacher{
+      background:#e7f2ff;
+    }
+
+    .row-student{
+      background:#e8f7ef;
+    }
+
+    .talk-label{
+      font-weight:700;
+    }
+
+    .talk-percent{
+      font-weight:700;
+      color:#0f1724;
+    }
+
+    .talk-time{
+      color:var(--muted);
+    }
+
+    footer{
+      margin-top:20px;
+      color:var(--muted);
+      font-size:0.9rem;
+      text-align:center;
+    }
+
+    @media (max-width:720px){
+      .card{padding:18px;border-radius:14px;}
+      .vocab-grid{flex-direction:column;}
+      .media-row{flex-direction:column;}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <article class="card" role="main">
+      <header>
+        <div>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <span class="badge">PÓS-AULA</span>
+            <h1>Spider-Man, vocabulário de contexto e Present Perfect</h1>
+          </div>
+          <div class="meta" style="margin-top:8px;">
+            <strong>Professor:</strong> César &nbsp;•&nbsp;
+            <strong>Aluno:</strong> Gu &nbsp;•&nbsp;
+            <strong>Data:</strong> 30/03/2026
+          </div>
+        </div>
+
+        <div class="actions">
+          <a class="btn" href="#" onclick="window.print();return false;">Imprimir / Salvar PDF</a>
+        </div>
+      </header>
+
+      <main>
+        <section class="panel">
+          <p style="margin:0;font-weight:600;color:#08325a;">
+            Revisão de vocabulário do filme, interpretação por contexto e introdução ao Present Perfect com exemplos práticos.
+          </p>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Resumo da Aula</h2>
+          <div class="outline-card">
+            <p style="margin:0 0 8px 0;">
+              Nesta aula, fizemos uma <strong>revisão do vocabulário</strong> do trecho de <em>Spider-Man</em> visto anteriormente e retomamos expressões importantes como <em>plenty</em>, <em>ceiling</em>, <em>stick</em>, <em>cobweb</em>, <em>you got it</em>, <em>left</em> e <em>in the cards</em>. O foco foi entender não só a tradução, mas também o <strong>contexto real de uso</strong> de cada palavra dentro da cena. Também revisamos como algumas expressões mudam de força ou nuance, como <em>very/so</em> versus <em>too/plenty</em>.
+            </p>
+            <p style="margin:0 0 8px 0;">
+              Depois, avançamos para a <strong>terceira parte do vídeo</strong>, trabalhando vocabulário novo como <em>repair</em>, <em>device</em>, <em>cure</em>, <em>heartbreaking</em>, <em>antiserum</em>, <em>lure</em>, <em>web cartridge</em> e <em>sidetracked</em>. A aula teve bastante pausa para interpretação por contexto, tentando entender quem estava falando, o que estava acontecendo na cena e por que certas escolhas de palavras faziam sentido.
+            </p>
+            <p style="margin:0 0 8px 0;">
+              No fim, entramos em um ponto gramatical importante: uma introdução ao <strong>Present Perfect</strong>. Trabalhamos a estrutura <span style="font-family:monospace;">subject + have/has + past participle</span> e a diferença entre falar algo como <em>I have been to Argentina</em> e usar o passado com data específica. Também vimos frases como <em>I have lost my keys</em>, <em>She has seen that movie</em> e <em>I’ve cured him once</em>, destacando a ideia de <strong>experiência, resultado no presente e ação sem data importante</strong>.
+            </p>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Key Vocabulary</h2>
+          <div class="vocab-grid">
+            <div class="vocab">
+              <h3>In the cards</h3>
+              <p style="margin-top:8px;font-size:0.92rem;color:var(--muted);">
+                <em>(pt) possível / viável / algo que pode acontecer</em><br>
+                <small>It’s not in the cards for us.</small>
+              </p>
+            </div>
+            <div class="vocab green">
+              <h3>Present Perfect</h3>
+              <p style="margin-top:8px;font-size:0.92rem;color:var(--muted);">
+                <em>(pt) tempo verbal para experiência, resultado ou continuidade</em><br>
+                <small>I have lost my keys.</small>
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Vocabulário da aula</h2>
+          <div class="outline-card">
+            <h3 style="margin-top:0;">Vocabulário revisado</h3>
+            <ul>
+              <li><strong>spell</strong> – feitiço</li>
+              <li><strong>anonymous superhero</strong> – super-herói anônimo</li>
+              <li><strong>I don’t care</strong> – eu não me importo</li>
+              <li><strong>plenty</strong> – mais do que suficiente / em grande quantidade</li>
+              <li><strong>too</strong> – demais / mais do que o necessário</li>
+              <li><strong>ceiling</strong> – teto (parte interna)</li>
+              <li><strong>stick to the ceiling</strong> – grudar no teto</li>
+              <li><strong>cobweb</strong> – teia de aranha</li>
+              <li><strong>you got it</strong> – isso mesmo / entendeu / acertou</li>
+              <li><strong>left</strong> – restante / o que sobrou</li>
+            </ul>
+
+            <h3>Vocabulário novo do vídeo</h3>
+            <ul>
+              <li><strong>repair</strong> – consertar</li>
+              <li><strong>device</strong> – dispositivo / aparelho</li>
+              <li><strong>cure</strong> – curar / cura</li>
+              <li><strong>heartbreaking</strong> – triste / de partir o coração</li>
+              <li><strong>antiserum</strong> – antissoro</li>
+              <li><strong>in the cards</strong> – possível / viável</li>
+              <li><strong>lure</strong> – atrair / levar alguém para algum lugar</li>
+              <li><strong>web cartridge</strong> – cartucho de teia</li>
+              <li><strong>fluid</strong> – fluido</li>
+              <li><strong>sidetracked</strong> – distraído / fora do ponto principal</li>
+              <li><strong>draw them there</strong> – atrair eles para lá</li>
+              <li><strong>suit</strong> – roupa / traje</li>
+            </ul>
+
+            <h3>Estrutura gramatical trabalhada</h3>
+            <ul>
+              <li><span style="font-family:monospace;">have/has + past participle</span> – estrutura do Present Perfect</li>
+              <li><strong>I have been to Argentina.</strong> – Eu já fui para a Argentina.</li>
+              <li><strong>She has seen that movie.</strong> – Ela já assistiu aquele filme.</li>
+              <li><strong>I have lost my keys.</strong> – Eu perdi minhas chaves.</li>
+              <li><strong>I’ve cured him once.</strong> – Eu já curei ele uma vez.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Frases modelo da aula</h2>
+          <div class="outline-card">
+            <ul>
+              <li>How do I stick to the ceiling?</li>
+              <li>We are all that’s left for him.</li>
+              <li>It’s not in the cards for guys like us.</li>
+              <li>I think I can prepare the devices.</li>
+              <li>I can make an antiserum for Dr. Osborne.</li>
+              <li>He died in my arms.</li>
+              <li>That was heartbreaking.</li>
+              <li>We got sidetracked.</li>
+              <li>I have been to Argentina.</li>
+              <li>I have lost my keys.</li>
+              <li>She has seen that movie.</li>
+              <li>I’ve cured him once.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Correções importantes</h2>
+          <div class="outline-card">
+            <ul>
+              <li><strong>Plenty</strong> não é apenas “muito”. Nesta aula, reforçamos a nuance de <strong>mais do que suficiente</strong>, próxima de <em>too</em> em certos contextos.</li>
+              <li><strong>How do I stick to the ceiling?</strong> → o <em>do</em> aqui é <strong>auxiliar de pergunta</strong>, não parte principal do significado.</li>
+              <li><strong>Him</strong> = “ele” como objeto. Já <strong>his</strong> = “dele”. Foi importante separar essas duas funções.</li>
+              <li><strong>I’ll</strong> = <em>I will</em> e indica futuro. Já <strong>I’ve</strong> = <em>I have</em> e, nesta estrutura, ajuda a formar o <strong>Present Perfect</strong>.</li>
+              <li><strong>I have been to Argentina</strong> não depende de data específica. Se a data importar, usamos passado simples: <em>I went to Argentina in 2012</em>.</li>
+              <li><strong>I have lost my keys</strong> indica um resultado que ainda afeta o presente. Não é a mesma ideia de <em>I lost my keys yesterday</em>.</li>
+              <li><strong>I’ve cured him once</strong> → aqui <em>cured</em> é verbo, não substantivo. A ideia é “eu já curei ele uma vez”, não “eu tive a cura”.</li>
+              <li><strong>Heartbreaking</strong> foi trabalhado como adjetivo ligado à ideia de algo <strong>muito triste / de partir o coração</strong>, e não como “dor de cabeça” ou “problema”.</li>
+              <li><strong>Sidetracked</strong> = sair do foco principal / se distrair. Não é apenas “mudar de assunto” de forma solta, mas perder a linha principal da conversa.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Transcrição &amp; Gravação</h2>
+          <div class="media-row">
+            <a class="media-btn" href="#" role="button">📄 Acessar transcrição</a>
+            <a
+              class="media-btn"
+              href="https://youtu.be/qJ63Shvi5iA"
+              target="_blank"
+              rel="noopener noreferrer"
+              role="button"
+              style="background:linear-gradient(180deg,#1f6fd1,#2f86e6);color:#fff;border:none;min-width:260px;"
+            >
+              🎥 Assistir gravação (acesso privado)
+            </a>
+          </div>
+        </section>
+
+        <section class="speaking" aria-label="Distribuição de fala">
+          <h2>Tempo de Fala (Talk Time)</h2>
+          <table class="talk-table">
+            <thead>
+              <tr>
+                <th>Quem falou</th>
+                <th>Porcentagem</th>
+                <th>Duração aproximada</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-teacher">
+                <td><span class="talk-label">César (Professor)</span></td>
+                <td><span class="talk-percent">74%</span></td>
+                <td class="talk-time">~37 minutos</td>
+              </tr>
+              <tr class="row-student">
+                <td><span class="talk-label">Gu</span></td>
+                <td><span class="talk-percent">26%</span></td>
+                <td class="talk-time">~13 minutos</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Homework</h2>
+          <div class="homework">
+            <p style="margin:0 0 8px 0;">
+              📌 <strong>Lição de casa (como combinado em aula):</strong>
+            </p>
+            <ul style="margin:0 0 6px 18px;padding:0;font-size:0.94rem;color:var(--muted);">
+              <li>Lembrar de ler o pós-aula de 2 a 3x na semana.</li>
+            </ul>
+          </div>
+
+          <div style="margin-top:14px;">
+            <a class="btn" href="https://wa.me" style="background:#25D366;border-radius:10px;box-shadow:none;">
+              💬 Falar comigo no WhatsApp
+            </a>
+          </div>
+        </section>
+
+      </main>
+
+      <footer>
+        <p style="margin:18px 0 0 0;color:var(--muted);font-size:0.9rem;">
+          © 2025 CZK English • Este conteúdo é exclusivo para fins educacionais. • Suporte: czkenglish@gmail.com
+        </p>
+      </footer>
+    </article>
+  </div>
+</body>
+</html>
